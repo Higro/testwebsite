@@ -1,0 +1,11 @@
+{
+  "eyebrow": "Finishes",
+  "title": "Four colours.\nOne shape.",
+  "text": "Powder-coated by hand for a soft matte touch. Pick a finish to preview it.",
+  "colours": [
+    { "name": "Graphite", "color": "#3B3B3F", "image": "" },
+    { "name": "Stone", "color": "#C9C4B8", "image": "" },
+    { "name": "Sage", "color": "#8A9584", "image": "" },
+    { "name": "Bronze", "color": "#A7825A", "image": "" }
+  ]
+}

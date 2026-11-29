@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Technical data",
+  "title": "Specifications",
+  "pdf_label": "Download PDF sheet",
+  "pdf_file": "",
+  "rows": [
+    { "label": "Capacity", "value": "[500] ml" },
+    { "label": "Dimensions", "value": "Ø [72] × [260] mm" },
+    { "label": "Weight", "value": "[340] g" },
+    { "label": "Material", "value": "18/8 stainless steel, BPA-free cap" },
+    { "label": "Insulation", "value": "Double-wall vacuum" },
+    { "label": "Care", "value": "Hand wash only" }
+  ]
+}

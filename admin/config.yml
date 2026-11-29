@@ -1,0 +1,153 @@
+# JKDS website editor (Decap CMS)
+# Log in at https://YOUR-SITE.netlify.app/admin with your GitHub account.
+backend:
+  name: github
+  repo: OWNER/REPO   # filled in once the GitHub repo exists
+  branch: main
+  commit_messages:
+    update: "Update {{slug}} section"
+    uploadMedia: "Upload {{path}}"
+
+# Lets you test the editor on your own computer with `npx decap-server`
+local_backend: true
+
+site_url: /
+display_url: /
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: page
+    label: Landing page
+    label_singular: Section
+    description: "Each item is one part of the page, from top to bottom. Open one, edit it, then press Publish."
+    editor:
+      preview: false
+    files:
+      - name: header
+        label: "1. Header (top bar)"
+        file: content/header.json
+        fields:
+          - { name: logo_text, label: "Logo text", widget: string, hint: "Shown if no logo image is uploaded." }
+          - { name: logo_image, label: "Logo image (optional)", widget: image, required: false }
+          - { name: button_label, label: "Button text", widget: string, required: false, hint: "Leave empty to hide the button." }
+          - { name: button_link, label: "Button link", widget: string, required: false, hint: "Use #buy to jump to the Where to buy section, or a full web address." }
+
+      - name: hero
+        label: "2. Hero (big product intro)"
+        file: content/hero.json
+        fields:
+          - { name: eyebrow, label: "Small text above the title", widget: string, required: false }
+          - { name: title, label: "Product name / title", widget: text, hint: "Press Enter to start a new line." }
+          - { name: text, label: "Short description", widget: text, required: false }
+          - { name: image, label: "Product photo", widget: image, required: false, hint: "Leave empty to use the colour photos below, or the drawn bottle." }
+          - { name: button1_label, label: "Main button text", widget: string, required: false }
+          - { name: button1_link, label: "Main button link", widget: string, required: false }
+          - { name: button2_label, label: "Second button text", widget: string, required: false }
+          - { name: button2_link, label: "Second button link", widget: string, required: false }
+
+      - name: statement
+        label: "3. Brand statement"
+        file: content/statement.json
+        fields:
+          - { name: label, label: "Small label", widget: string }
+          - { name: text, label: "Statement", widget: text }
+
+      - name: features
+        label: "4. Features (4 boxes)"
+        file: content/features.json
+        fields:
+          - name: items
+            label: Features
+            label_singular: Feature
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: "Big number / text", widget: string, hint: "For example 24 h" }
+              - { name: label, label: "Label", widget: string }
+              - { name: text, label: "Description", widget: text }
+
+      - name: finishes
+        label: "5. Colour finishes"
+        file: content/finishes.json
+        fields:
+          - { name: eyebrow, label: "Small label", widget: string }
+          - { name: title, label: "Title", widget: text }
+          - { name: text, label: "Description", widget: text, required: false }
+          - name: colours
+            label: Colours
+            label_singular: Colour
+            widget: list
+            summary: "{{fields.name}}"
+            hint: "Drag to reorder. The first colour shows first."
+            fields:
+              - { name: name, label: "Colour name", widget: string }
+              - { name: color, label: "Colour", widget: color }
+              - { name: image, label: "Photo of the bottle in this colour", widget: image, required: false }
+
+      - name: lifestyle
+        label: "6. Lifestyle photo (full width)"
+        file: content/lifestyle.json
+        fields:
+          - { name: image, label: "Photo", widget: image, required: false }
+          - { name: alt, label: "Photo description (for screen readers and Google)", widget: string, required: false }
+
+      - name: specs
+        label: "7. Specifications"
+        file: content/specs.json
+        fields:
+          - { name: eyebrow, label: "Small label", widget: string }
+          - { name: title, label: "Title", widget: string }
+          - { name: pdf_file, label: "PDF sheet (optional)", widget: file, required: false }
+          - { name: pdf_label, label: "PDF link text", widget: string, required: false }
+          - name: rows
+            label: Specs
+            label_singular: Spec
+            widget: list
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { name: label, label: "Name", widget: string }
+              - { name: value, label: "Value", widget: string }
+
+      - name: about
+        label: "8. About JKDS"
+        file: content/about.json
+        fields:
+          - { name: eyebrow, label: "Small label", widget: string }
+          - { name: title, label: "Title", widget: string }
+          - { name: text, label: "Story", widget: text, hint: "Leave an empty line between paragraphs." }
+          - { name: image, label: "Photo", widget: image, required: false }
+
+      - name: buy
+        label: "9. Where to buy"
+        file: content/buy.json
+        fields:
+          - { name: title, label: "Title", widget: string }
+          - { name: button_label, label: "Button text", widget: string, required: false }
+          - { name: button_link, label: "Button link", widget: string, required: false, hint: "A shop link, or mailto:you@example.com" }
+
+      - name: footer
+        label: "10. Footer"
+        file: content/footer.json
+        fields:
+          - { name: contact_title, label: "Contact heading", widget: string }
+          - { name: email, label: "Email", widget: string, required: false }
+          - { name: phone, label: "Phone", widget: string, required: false }
+          - { name: social_title, label: "Social heading", widget: string }
+          - name: socials
+            label: Social links
+            label_singular: Social link
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: "Name", widget: string }
+              - { name: url, label: "Link", widget: string }
+          - { name: copyright, label: "Copyright line", widget: string }
+
+      - name: site
+        label: "Site settings (Google title, share image)"
+        file: content/site.json
+        fields:
+          - { name: page_title, label: "Browser tab / Google title", widget: string }
+          - { name: description, label: "Google description", widget: text }
+          - { name: share_image, label: "Image when shared on social media", widget: image, required: false }

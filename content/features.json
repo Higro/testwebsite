@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "value": "[24] h", "label": "Cold", "text": "Vacuum-insulated double wall holds the chill all day." },
+    { "value": "[12] h", "label": "Hot", "text": "Coffee or tea stays warm from morning to evening." },
+    { "value": "18/8", "label": "Steel", "text": "Food-grade stainless steel. No taste, no smell." },
+    { "value": "0", "label": "Leaks", "text": "Sealed screw cap, safe to carry in any bag." }
+  ]
+}

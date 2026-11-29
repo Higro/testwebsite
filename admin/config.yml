@@ -2,7 +2,7 @@
 # Log in at https://YOUR-SITE.netlify.app/admin with your GitHub account.
 backend:
   name: github
-  repo: OWNER/REPO   # filled in once the GitHub repo exists
+  repo: Higro/testwebsite
   branch: main
   commit_messages:
     update: "Update {{slug}} section"
